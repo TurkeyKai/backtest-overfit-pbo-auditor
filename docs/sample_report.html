@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Backtest Overfitting & PBO Audit Report</title>
+<style>
+  :root {
+    --bg: #fbf7f0;
+    --card: #fffdf8;
+    --ink: #241f1a;
+    --muted: #6c6258;
+    --accent: #b85d2b;
+    --accent2: #2d6a4f;
+    --border: #e6dccf;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 18px;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Georgia, serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 18px; margin-bottom: 24px;
+  }
+  .eyebrow {
+    text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px;
+    color: var(--accent); font-weight: 700;
+  }
+  h1 { margin: 6px 0 8px; font-size: 30px; }
+  .sub { color: var(--muted); margin: 0; font-size: 15px; }
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px; margin: 22px 0;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px;
+  }
+  .kpi .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .kpi .val { font-size: 24px; font-weight: 700; margin-top: 4px; color: var(--ink); }
+  .kpi .note { font-size: 12px; color: var(--accent2); margin-top: 2px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px; margin-bottom: 20px;
+  }
+  h2 { margin: 0 0 12px; font-size: 19px; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+  .memo {
+    white-space: pre-wrap; background: #f6efe4; padding: 16px;
+    border-left: 4px solid var(--accent); border-radius: 8px; font-size: 14px;
+  }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Quantitative Strategy Validation · CSCV + DSR + LM Studio</div>
+    <h1>Backtest Overfitting & PBO Audit Report</h1>
+    <p class="sub">Detecting data-snooping, multiple-testing inflation, and look-ahead leakage before live capital deployment.</p>
+  </header>
+  <section class="kpis"><div class="kpi"><div class="lbl">PBO (Overfit Prob)</div><div class="val">48.6%</div><div class="note">70 CSCV splits</div></div><div class="kpi"><div class="lbl">Observed vs Null SR</div><div class="val">1.54 vs 1.50</div><div class="note">N=16 trials</div></div><div class="kpi"><div class="lbl">Deflated Sharpe Prob</div><div class="val">52.2%</div><div class="note">z = 0.05</div></div><div class="kpi"><div class="lbl">Block Bootstrap p-val</div><div class="val">0.0757</div><div class="note">CLEAN_CAUSAL_ALIGNMENT</div></div></section>
+  
+  <div class="card">
+    <h2>CSCV Out-of-Sample Rank Logit Distribution (Red = Overfit &lambda; &lt; 0, Green = Persistent &lambda; &ge; 0)</h2>
+    <svg viewBox="0 0 860 230" width="100%" style="background:#f9f4eb;border-radius:10px"><rect x="51.0" y="38.0" width="87.4" height="156.0" rx="5" fill="#c04b2d"/><text x="94.7" y="32.0" text-anchor="middle" font-size="11" fill="#241f1a">12</text><text x="94.7" y="216" text-anchor="middle" font-size="10" fill="#6c6258">-3.0..-2.0</text><rect x="150.4" y="116.0" width="87.4" height="78.0" rx="5" fill="#c04b2d"/><text x="194.1" y="110.0" text-anchor="middle" font-size="11" fill="#241f1a">6</text><text x="194.1" y="216" text-anchor="middle" font-size="10" fill="#6c6258">-2.0..-1.0</text><rect x="249.8" y="64.0" width="87.4" height="130.0" rx="5" fill="#c04b2d"/><text x="293.4" y="58.0" text-anchor="middle" font-size="11" fill="#241f1a">10</text><text x="293.4" y="216" text-anchor="middle" font-size="10" fill="#6c6258">-1.0..-0.5</text><rect x="349.1" y="116.0" width="87.4" height="78.0" rx="5" fill="#c04b2d"/><text x="392.8" y="110.0" text-anchor="middle" font-size="11" fill="#241f1a">6</text><text x="392.8" y="216" text-anchor="middle" font-size="10" fill="#6c6258">-0.5..0.0</text><rect x="448.5" y="103.0" width="87.4" height="91.0" rx="5" fill="#2d6a4f"/><text x="492.2" y="97.0" text-anchor="middle" font-size="11" fill="#241f1a">7</text><text x="492.2" y="216" text-anchor="middle" font-size="10" fill="#6c6258">0.0..0.5</text><rect x="547.9" y="51.0" width="87.4" height="143.0" rx="5" fill="#2d6a4f"/><text x="591.6" y="45.0" text-anchor="middle" font-size="11" fill="#241f1a">11</text><text x="591.6" y="216" text-anchor="middle" font-size="10" fill="#6c6258">0.5..1.0</text><rect x="647.2" y="25.0" width="87.4" height="169.0" rx="5" fill="#2d6a4f"/><text x="690.9" y="19.0" text-anchor="middle" font-size="11" fill="#241f1a">13</text><text x="690.9" y="216" text-anchor="middle" font-size="10" fill="#6c6258">1.0..2.0</text><rect x="746.6" y="129.0" width="87.4" height="65.0" rx="5" fill="#2d6a4f"/><text x="790.3" y="123.0" text-anchor="middle" font-size="11" fill="#241f1a">5</text><text x="790.3" y="216" text-anchor="middle" font-size="10" fill="#6c6258">2.0..3.0</text><line x1="45" y1="194" x2="845" y2="194" stroke="#cbbba7" stroke-width="1.5"/></svg>
+  </div>
+  <div class="card">
+    <h2>Audit Diagnostics Summary — Verdict: MODERATE_CAUTION</h2>
+    <table>
+      <tr><th>Metric</th><th>Value</th><th>Interpretation</th></tr>
+      <tr><td>In-Sample Best Sharpe</td><td>2.286</td><td>Average Sharpe of IS-winning strategy across CSCV splits</td></tr>
+      <tr><td>Out-of-Sample Selected Sharpe</td><td>-0.028</td><td>Realized OOS Sharpe of IS winner (degradation signals overfitting)</td></tr>
+      <tr><td>OOS Negative Sharpe Rate</td><td>47.1%</td><td>Fraction of test splits where IS winner lost money</td></tr>
+      <tr><td>Look-Ahead Bias Check</td><td>0.029 vs -0.067</td><td>CLEAN_CAUSAL_ALIGNMENT</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Local LM Studio Quant Governance Memo (offline_deterministic)</h2>
+    <div class="memo">[Deterministic Quant Governance Summary — Verdict: MODERATE_CAUTION]
+1. CSCV PBO is 48.6% across 70 symmetric train/test splits (IS Sharpe 2.29 -> OOS Sharpe -0.03).
+2. Observed Sharpe (1.54) vs expected null maximum across 16 trials (1.50) yields a Deflated Sharpe probability of 52.2%.
+3. Recommendation: Reject or shrink trial space before paper trading.</div>
+  </div>
+
+  <footer>Generated with zero-dependency Python · Kai Teng (TurkeyKai) Quantitative &amp; Actuarial Portfolio</footer>
+</div>
+</body>
+</html>
